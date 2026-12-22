@@ -98,5 +98,15 @@ The GitHub secrets the workflows read are `VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY`,
 
 ## Contributing
 
-Branch off `develop`, commit in small atomic steps and open a pull request against `develop`.
-The full policy is in [CONTRIBUTING.md](CONTRIBUTING.md).
+Contributions are welcome, from a typo to a new dashboard. Start with the issues labelled
+[`good first issue`](https://github.com/griote-project/griote-Platform/labels/good%20first%20issue)
+or [`help wanted`](https://github.com/griote-project/griote-Platform/labels/help%20wanted), and read
+[CONTRIBUTING.md](CONTRIBUTING.md): it explains the fork workflow, the commit format and what a
+review looks at. Vulnerabilities are reported privately, see [SECURITY.md](SECURITY.md).
+
+## License
+
+Griote Platform is free software, released under the
+[GNU Affero General Public License v3.0](LICENSE). In short: you may use, study, modify and share
+it, and if you run a modified version as a service for others you must offer them its source code
+under the same license. By contributing you agree that your contribution is released under it too.
