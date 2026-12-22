@@ -1,5 +1,54 @@
 # Contributing to Griote
 
+## For external contributors
+
+Thank you for wanting to help. You do not need to be part of the team: anyone can propose a change.
+
+**Find something to do.** Open issues are labelled by area (`area: monitoring`, `area: frontend`…),
+by level (`good first issue`, `level: intermediate`, `level: advanced`) and by need (`help wanted`).
+Each one says where to look, what "done" means and how to check it. Comment on the issue to claim
+it before you start, so two people do not do the same work; a maintainer will assign it to you. If
+you want to change something that has no issue, open one first and describe the problem.
+
+**License.** The project is released under the [GNU AGPL v3](LICENSE). By opening a pull request you
+agree that your contribution is released under the same license.
+
+**Work from a fork.**
+
+```bash
+# once: fork the repository on GitHub, then
+git clone git@github.com:<you>/griote-Platform.git && cd griote-Platform
+git remote add upstream git@github.com:griote-project/griote-Platform.git
+git config core.hooksPath .githooks          # checks your commit messages locally
+
+# for each piece of work
+git fetch upstream
+git switch -c fix/short-description --no-track upstream/develop
+# ... work, commit often ...
+git push -u origin fix/short-description     # then open a pull request against `develop`
+```
+
+- Run the project with the steps of "Run it locally" in the [README](README.md). The demonstration
+  mode of the frontend (`VITE_MOCK_API=1`) needs no backend at all.
+- Branch names start with `feature/`, `fix/`, `docs/` or `chore/`, then a short English description.
+- Commits follow `type(scope): description` (see below) and are small: one change that stands alone
+  per commit. A pull request is rebase-merged, so every commit of yours lands as it is.
+- Code, identifiers and comments are in English. French is only for what users read: screens,
+  page content, API error messages, emails.
+- Run the checks of the area you touched before you push (see "Checks before a PR" at the end).
+  CI runs the same ones; for a first contribution a maintainer has to approve the run.
+- Keep a pull request to one subject, link its issue (`Closes #123`) and fill in the template.
+- Never commit a secret, a `.env` file, or a real person's data. Found a vulnerability? Do not open
+  an issue: follow [SECURITY.md](SECURITY.md).
+
+**What a review looks at:** it does what the issue asks and nothing more; it has a test when it
+changes behaviour; it follows the conventions around it (the backend architecture is described in
+`.claude/skills/design-patterns/SKILL.md`, the frontend and infrastructure rules in
+`.claude/rules/`); and its commits tell the story. Expect a first answer within a few days.
+
+The rest of this file is the maintainers' workflow (branches, releases, deployments). As a
+contributor you only need the parts about commit messages and pull requests.
+
 ## First setup (once per clone)
 
 ```bash
@@ -28,9 +77,9 @@ The model is enforced, not just written down:
   `release/*` branch, a hotfix aimed at `develop`, or anything other than `develop` and
   `hotfix/*` aimed at `main` (`scripts/git/check-branch.sh`).
 - GitHub deletes a branch as soon as its pull request is merged.
-- A hotfix comes back to `develop` on its own: after a regular commit reaches `main` without
-  going through `develop`, the `Back-merge` workflow opens the pull request `main` → `develop`.
-  Shipping `develop` adds only an empty merge commit to `main`, so it opens none.
+- A hotfix comes back to `develop` by hand: after a commit reaches `main` without going through
+  `develop`, open a pull request `main` → `develop` (merge commit, see Pull requests below).
+  Shipping `develop` adds only an empty merge commit to `main`, which needs no pull request back.
 - A `develop` → `main` pull request may keep the title GitHub proposes ("Develop"): it is a merge
   commit, so only the forbidden mentions are checked there.
 - `scripts/git/prune-branches.sh` deletes your local copies of merged branches
@@ -141,17 +190,8 @@ a new change.
 - Dependabot opens update PRs against `develop` every Monday: GitHub Actions, Maven, pnpm
   and the Docker base images (majors of Node and Java excluded). They go through CI and
   are merged like any other PR.
-- The `Credentials check` workflow tests the Docker Hub token, the automation token (and its
-  expiry date, 30 days ahead) and SSH access to the VPS every Monday. A red run means a secret
-  to renew before it is needed.
-
-### Automation token
-
-The `Back-merge` workflow opens its pull request with the secret `AUTOMATION_TOKEN` (the older
-name `RELEASE_PLEASE_TOKEN` is still read): a fine-grained personal access token limited to
-this repository, with **Contents** and **Pull requests** set to read and write.
-`GITHUB_TOKEN` cannot be used: a pull request it opens triggers no workflow, so the required
-checks would never run on it.
+- The `Credentials check` workflow tests the Docker Hub token and SSH access to the VPS every
+  Monday. A red run means a secret to renew before it is needed.
 
 ## Checks before a PR
 

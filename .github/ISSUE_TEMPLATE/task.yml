@@ -1,0 +1,28 @@
+name: Task or improvement
+description: Work that can be picked up: a feature, a fix, a test, some documentation
+labels: [enhancement]
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: What is missing or wrong today, and why it matters.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: What to do
+      description: The change you have in mind, and where in the code it goes (files, modules).
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      description: A checklist someone can verify.
+      placeholder: |
+        - [ ] ...
+        - [ ] a test covers it
+    validations:
+      required: true
