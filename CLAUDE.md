@@ -4,7 +4,7 @@ Platform of Griote Project, about technology only: members submit their master's
 as deposits (depots), checked by hand by an admin against proofs; the platform's team writes
 the blog (articles) and announcements; admins follow the activity of the platform from a back
 office.
-Monorepo: `backend/` (Spring Boot 3, Java 21, PostgreSQL, MinIO) and `frontend/` (React SPA,
+Monorepo: `backend/` (Spring Boot 4, Java 21, PostgreSQL, MinIO) and `frontend/` (React SPA,
 Vite, TypeScript, Tailwind). The frontend still speaks to the previous API contract: it is
 migrated in a later step, so backend work keeps the routes and JSON field names listed in the
 `backend-endpoint` skill.
